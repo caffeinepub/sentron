@@ -1,0 +1,122 @@
+type ValveState = 
+ variant {
+   closed;
+   open;
+ };
+type UserView = 
+ record {
+   createdAt: Timestamp;
+   email: text;
+   id: UserId;
+ };
+type UserId = principal;
+type UpdateDevicePayload = 
+ record {
+   id: DeviceId;
+   location: text;
+   name: text;
+ };
+type Timestamp = int;
+type ResetTokenResult = 
+ variant {
+   ok: text;
+   userNotFound;
+ };
+type RegisterResult = 
+ variant {
+   emailTaken;
+   invalidInput: text;
+   ok: UserView;
+ };
+type LoginResult = 
+ variant {
+   invalidCredentials;
+   ok: UserView;
+ };
+type DismissResult = 
+ variant {
+   notFound;
+   ok;
+   unauthorized;
+ };
+type DeviceView = 
+ record {
+   batteryLevel: nat;
+   createdAt: Timestamp;
+   id: DeviceId;
+   lastSeen: Timestamp;
+   latestPpm: nat;
+   location: text;
+   name: text;
+   owner: UserId;
+   pairingCode: text;
+   status: DeviceStatus;
+   valveState: ValveState;
+ };
+type DeviceStatus = 
+ variant {
+   offline;
+   online;
+ };
+type DeviceResult = 
+ variant {
+   invalidInput: text;
+   notFound;
+   ok: DeviceView;
+   unauthorized;
+ };
+type DeviceId = text;
+type DeleteResult = 
+ variant {
+   notFound;
+   ok;
+   unauthorized;
+ };
+type AlertsPage = 
+ record {
+   alerts: vec AlertView;
+   page: nat;
+   pageSize: nat;
+   total: nat;
+ };
+type AlertView = 
+ record {
+   deviceId: DeviceId;
+   id: AlertId;
+   ppm: nat;
+   status: AlertStatus;
+   timestamp: Timestamp;
+ };
+type AlertStatus = 
+ variant {
+   active;
+   resolved;
+ };
+type AlertId = nat;
+type AddDevicePayload = 
+ record {
+   location: text;
+   name: text;
+   pairingCode: text;
+ };
+service : {
+  acknowledgeAlert: (id: AlertId) -> (DismissResult);
+  addDevice: (payload: AddDevicePayload) -> (DeviceResult);
+  clearAlerts: () -> ();
+  createAlert: (deviceId: DeviceId, ppm: nat) -> (AlertView);
+  getAlert: (id: AlertId) -> (opt AlertView) query;
+  getDevice: (id: DeviceId) -> (DeviceResult) query;
+  getProfile: () -> (opt UserView) query;
+  iotTick: () -> (nat);
+  listAlerts: (deviceFilter: opt DeviceId, page: nat) -> (AlertsPage) query;
+  listDevices: () -> (vec DeviceView) query;
+  login: (email: text, password: text) -> (LoginResult);
+  processIotReading: (deviceId: DeviceId) -> (nat) query;
+  register: (email: text, password: text) -> (RegisterResult);
+  removeDevice: (id: DeviceId) -> (DeleteResult);
+  requestPasswordReset: (email: text) -> (ResetTokenResult);
+  toggleValve: (id: DeviceId, state: ValveState) -> (DeviceResult);
+  updateDevice: (payload: UpdateDevicePayload) -> (DeviceResult);
+  updateDeviceReading: (id: DeviceId, ppm: nat) -> ();
+  updateProfile: (newPassword: text) -> (bool);
+}

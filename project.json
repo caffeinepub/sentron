@@ -1,0 +1,25 @@
+{
+  "overview": "Sentron is a smart LPG gas leak detection and safety monitoring web app. It connects to IoT devices to provide real-time gas readings, emergency alerts, remote valve control, and multi-device management — all wrapped in a sleek dark-themed interface designed for safety-critical use.",
+  "features": [
+    "Real-time gas status monitoring with ppm visualization",
+    "Full-screen emergency alert when gas leak detected",
+    "Remote gas valve shut-off control",
+    "Multi-device support for homes and rooms",
+    "Notification history log for all incidents",
+    "Device health and battery monitoring",
+    "IoT sensor simulation with auto-trigger logic",
+    "Dark-themed UI with safety green and red indicators",
+    "User authentication with protected routes"
+  ],
+  "category": "productivity",
+  "tags": [
+    "iot",
+    "safety",
+    "gas-detection",
+    "monitoring",
+    "dashboard",
+    "real-time",
+    "dark-theme"
+  ],
+  "last_updated": "2026-04-09T07:03:04.862Z"
+}

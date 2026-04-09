@@ -1,0 +1,71 @@
+// Version: 1.0.0
+type AlertId__266866821 = AlertId__758494499;
+type AlertId__758494499 = Nat;
+type AlertStatus__346550557 = {#active; #resolved};
+type Alert__607610635 =
+  {
+    deviceId : DeviceId__449228012;
+    id : AlertId__266866821;
+    ppm : Nat;
+    var status : AlertStatus__346550557;
+    timestamp : Timestamp__301639476
+  };
+type DeviceId__449228012 = DeviceId__795919761;
+type DeviceId__730764899 = DeviceId__795919761;
+type DeviceId__795919761 = Text;
+type DeviceStatus__1058870593 = {#offline; #online};
+type Device__520019578 =
+  {
+    var batteryLevel : Nat;
+    createdAt : Timestamp__301639476;
+    id : DeviceId__730764899;
+    var lastSeen : Timestamp__301639476;
+    var latestPpm : Nat;
+    var location : Text;
+    var name : Text;
+    owner : UserId__950635597;
+    pairingCode : Text;
+    var status : DeviceStatus__1058870593;
+    var valveState : ValveState__607592803
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserId__911210446 = UserId__158757552;
+type UserId__950635597 = UserId__158757552;
+type User__455962502 =
+  {
+    createdAt : Timestamp__301639476;
+    email : Text;
+    id : UserId__911210446;
+    var passwordHash : Text;
+    var resetToken : ?Text
+  };
+type ValveState__607592803 = {#closed; #open_};
+actor {
+  stable alerts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Alert__607610635]];
+      var elementIndex : Nat__490723111
+    };
+  stable devices :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Device__520019578]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextAlertIdRef :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?User__455962502]];
+      var elementIndex : Nat__490723111
+    }
+};
